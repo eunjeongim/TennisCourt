@@ -1,8 +1,6 @@
 {
  "seen": {
-  "mokdong": [
-   "mokdong|2026-12-06|19:00|코트-18(월,화,목,금 레슨)"
-  ],
+  "mokdong": [],
   "jangmi-eunpyeong": [],
   "seonjeong-eunpyeong": [],
   "eunpyeong-gumin": [],
@@ -19,10 +17,6 @@
  "summary_sent": "2026-11-29",
  "reminded": [],
  "stats": {
-  "2026-11-26": {
-   "alerts": 4,
-   "errors": []
-  },
   "2026-11-27": {
    "alerts": 1,
    "errors": [
@@ -38,6 +32,10 @@
    "errors": [
     "목동"
    ]
+  },
+  "2026-11-30": {
+   "alerts": 0,
+   "errors": []
   }
  }
 }
