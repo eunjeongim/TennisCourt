@@ -13,8 +13,8 @@
   "songijeong": [],
   "yongsan-park-garden": []
  },
- "last_error": "",
- "summary_sent": "2026-11-28",
+ "last_error": "Timeout 30000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until 'loa",
+ "summary_sent": "2026-11-29",
  "reminded": [],
  "stats": {
   "2026-11-26": {
@@ -33,7 +33,9 @@
   },
   "2026-11-29": {
    "alerts": 0,
-   "errors": []
+   "errors": [
+    "목동"
+   ]
   }
  }
 }
