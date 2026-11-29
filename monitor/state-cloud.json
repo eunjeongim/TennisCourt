@@ -1,6 +1,8 @@
 {
  "seen": {
-  "mokdong": [],
+  "mokdong": [
+   "mokdong|2026-12-06|19:00|코트-18(월,화,목,금 레슨)"
+  ],
   "jangmi-eunpyeong": [],
   "seonjeong-eunpyeong": [],
   "eunpyeong-gumin": [],
@@ -13,7 +15,7 @@
   "songijeong": [],
   "yongsan-park-garden": []
  },
- "last_error": "Timeout 30000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until 'loa",
+ "last_error": "",
  "summary_sent": "2026-11-29",
  "reminded": [],
  "stats": {
@@ -32,7 +34,7 @@
    "errors": []
   },
   "2026-11-29": {
-   "alerts": 0,
+   "alerts": 1,
    "errors": [
     "목동"
    ]
