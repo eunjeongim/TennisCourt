@@ -8,9 +8,7 @@
   "jangmi-eunpyeong": [],
   "seonjeong-eunpyeong": [],
   "eunpyeong-gumin": [],
-  "eungbong-sports-park-tennis": [
-   "eungbong-sports-park-tennis|2026-12-14|18:00|3면"
-  ],
+  "eungbong-sports-park-tennis": [],
   "majang-tennis": [],
   "gwanak-gumin": [],
   "gocheok-park-tennis": [],
@@ -41,7 +39,9 @@
   },
   "2026-11-30": {
    "alerts": 4,
-   "errors": []
+   "errors": [
+    "봉은"
+   ]
   }
  }
 }
