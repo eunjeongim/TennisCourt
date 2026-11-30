@@ -1,10 +1,16 @@
 {
  "seen": {
-  "mokdong": [],
+  "mokdong": [
+   "mokdong|2026-12-07|17:00|코트-02",
+   "mokdong|2026-12-07|17:00|코트-07",
+   "mokdong|2026-12-07|17:00|코트-08"
+  ],
   "jangmi-eunpyeong": [],
   "seonjeong-eunpyeong": [],
   "eunpyeong-gumin": [],
-  "eungbong-sports-park-tennis": [],
+  "eungbong-sports-park-tennis": [
+   "eungbong-sports-park-tennis|2026-12-14|18:00|3면"
+  ],
   "majang-tennis": [],
   "gwanak-gumin": [],
   "gocheok-park-tennis": [],
@@ -14,7 +20,7 @@
   "yongsan-park-garden": []
  },
  "last_error": "",
- "summary_sent": "2026-11-29",
+ "summary_sent": "2026-11-30",
  "reminded": [],
  "stats": {
   "2026-11-27": {
@@ -34,7 +40,7 @@
    ]
   },
   "2026-11-30": {
-   "alerts": 0,
+   "alerts": 4,
    "errors": []
   }
  }
