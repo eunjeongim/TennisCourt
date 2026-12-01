@@ -1324,12 +1324,14 @@ function loadVacancy() {
   Promise.all([fetchJson("vacancies-cloud.json"), fetchJson("vacancies-pc.json")]).then(([cloud, pc]) => {
     if (!cloud && !pc) return;
     const order = c => (c && c.meta) || {};
+    // 노트북이 클라우드 담당 코트를 대신 조회하기도 하므로, 같은 코트는 더 최근에 확인한 쪽을 쓴다
+    const [older, newer] = ((cloud && cloud.checked_at) || "") > ((pc && pc.checked_at) || "") ? [pc, cloud] : [cloud, pc];
     VAC_COURTS = { ...order(cloud), ...order(pc) };
     if (VAC_COURTS.mokdong) VAC_COURTS = { mokdong: VAC_COURTS.mokdong, ...VAC_COURTS };  // 선호 코트를 맨 앞에
-    publicData = (cloud && cloud.public) || {};
+    publicData = (newer && newer.public) || (older && older.public) || {};
     vacData = {
       checked: { cloud: cloud && cloud.checked_at, pc: pc && pc.checked_at },
-      courts: { ...((cloud && cloud.courts) || {}), ...((pc && pc.courts) || {}) }
+      courts: { ...((older && older.courts) || {}), ...((newer && newer.courts) || {}) }
     };
     document.getElementById("vacancy").hidden = false;
     renderVacancy();

@@ -19,6 +19,7 @@ ENV_MAP = {
     "KAKAO_CLIENT_SECRET": ("kakao", "client_secret"),
     "KAKAO_TOKEN_KEY": ("kakao", "token_key"),
     "NTFY_TOPIC": ("ntfy", "topic"),
+    "SEOUL_API_KEY": ("seoul", "api_key"),
 }
 
 

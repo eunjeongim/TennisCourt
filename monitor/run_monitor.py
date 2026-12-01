@@ -6,9 +6,12 @@
 4) 알림 설정에 맞는 새 빈자리만 카카오톡으로 알림
 옵션: --dry-run  카톡·업로드 없이 화면에만 출력 / --any-time  시간 조건 무시(테스트용)
 
-실행 위치(MONITOR_SCOPE)에 따라 맡는 코트가 다르다. 겹치지 않으므로 알림이 두 번 가지 않는다.
+실행 위치(MONITOR_SCOPE)에 따라 맡는 코트가 다르다.
 - cloud: GitHub Actions(해외 서버). 해외 접속이 되는 목동·공단·JD. 노트북이 꺼져 있어도 동작.
 - pc   : 노트북 작업 스케줄러. 해외 접속을 막는 영등포 공단·부천·관악·강서.
+         GitHub 예약 실행은 몇 시간씩 밀리므로, 클라우드 결과가 CLOUD_STALE_MIN분보다 오래되면
+         노트북이 클라우드 담당 코트도 같이 조회한다.
+두 쪽은 서로가 마지막에 올린 빈자리 목록을 '이미 아는 빈자리'로 보므로 같은 빈자리를 두 번 알리지 않는다.
 """
 import json
 import logging
@@ -28,6 +31,7 @@ import kakao
 import push
 import mokdong
 import publish
+import secret_store
 import yeongdeungpo
 
 HERE = Path(__file__).parent
@@ -54,6 +58,9 @@ SCOPE_COURTS = {
     "pc": PC_ONLY,
 }
 SCOPE_COURTS["all"] = set(COURT_INFO)
+OTHER_SCOPE = {"cloud": "pc", "pc": "cloud"}
+CLOUD_STALE_MIN = 70  # 클라우드는 변화가 없어도 60분마다 확인 시각을 올리므로 그보다 조금 길게
+OTHER_MAX_AGE = timedelta(hours=24)  # 이보다 오래된 상대 목록은 믿지 않는다
 # 알림 기본값이 꺼져 있는 코트 (사설이라 빈자리가 늘 많음)
 DEFAULT_OFF = {extra_sources.JD_ID}
 DEFAULT_SETTINGS = {
@@ -136,9 +143,36 @@ def wanted(settings, cid, day, start):
     return rule["on"] and rule["from"] <= start < rule["to"]
 
 
-def collect(cfg):
+def load_other():
+    """상대 실행 위치(cloud↔pc)가 마지막에 올린 빈자리 결과. 없거나 너무 오래됐으면 {}."""
+    try:
+        data = json.loads(publish.out_path(OTHER_SCOPE[SCOPE]).read_text(encoding="utf-8"))
+        checked = datetime.fromisoformat(data["checked_at"])
+    except (KeyError, ValueError, FileNotFoundError, json.JSONDecodeError):
+        return {}
+    return data if datetime.now() - checked <= OTHER_MAX_AGE else {}
+
+
+def active_courts(other):
+    """이번 실행에서 조회할 코트. 노트북은 클라우드 결과가 오래됐으면 클라우드 담당분도 맡는다."""
+    on = set(SCOPE_COURTS[SCOPE])
+    if SCOPE == "pc":
+        checked = other.get("checked_at")
+        if not checked or datetime.now() - datetime.fromisoformat(checked) > timedelta(minutes=CLOUD_STALE_MIN):
+            on |= SCOPE_COURTS["cloud"]
+    return on
+
+
+def known_elsewhere(settings, other, cid):
+    """상대가 이미 본 빈자리 키. 상대가 조용한 시간에 본 목록은 알림을 안 보냈을 수 있으니 쓰지 않는다."""
+    if not other or in_quiet(settings, datetime.fromisoformat(other["checked_at"])):
+        return set()
+    return {f"{cid}|{x['date']}|{x['start']}|{x.get('court', '')}" for x in other.get("courts", {}).get(cid, [])}
+
+
+def collect(cfg, active):
     """{court_id: [(date, start, end, label), ...]}, {court_id: error}  — 사이트별로 동시에 조회"""
-    on = [cid for cid in COURT_INFO if cid in SCOPE_COURTS[SCOPE] and cfg["courts"].get(cid, True)]
+    on = [cid for cid in COURT_INFO if cid in active and cfg["courts"].get(cid, True)]
 
     def run_mokdong():
         return {"mokdong": [(d, s, e, c) for d, s, e, c, _ in mokdong.fetch_slots()]}, {}
@@ -263,7 +297,11 @@ def main(dry_run=False):
     settings = load_settings()
     courts = features.load_courts()
 
-    found, errors = collect(cfg)
+    other = load_other()
+    active = active_courts(other)
+    if active != SCOPE_COURTS[SCOPE]:
+        logging.info("클라우드 결과가 오래돼서 클라우드 담당 코트도 조회")
+    found, errors = collect(cfg, active)
 
     rain = {}
     if settings["rain"]["skip"]:
@@ -287,7 +325,8 @@ def main(dry_run=False):
                      or (features.slot_rain(rain, cid, x[0], x[1], x[2]) or 0) < th]
         keys = {f"{cid}|{d}|{s}|{label}" for d, s, e, label in slots}
         seen = set(state["seen"].get(cid, []))
-        new = [x for x in slots if f"{cid}|{x[0]}|{x[1]}|{x[3]}" not in seen]
+        known = seen | known_elsewhere(settings, other, cid)
+        new = [x for x in slots if f"{cid}|{x[0]}|{x[1]}|{x[3]}" not in known]
         # 지금 보이는 빈자리만 기억 → 누가 예약했다가 다시 풀리면 또 알린다.
         # 조용한 시간에는 새 빈자리를 기억하지 않아서, 조용한 시간이 끝난 뒤에도 남아 있으면 그때 알린다.
         remember = (keys & seen) if quiet else keys
@@ -310,10 +349,18 @@ def main(dry_run=False):
     state["last_error"] = error_text
 
     extra = {}
-    if SCOPE == "cloud":
-        # 예약 오픈 미리 알림 (즐겨찾기 코트, 클라우드만 담당해서 중복 없음)
+    # 오픈 미리 알림·공공예약 상태·하루 요약은 클라우드가 맡고, 클라우드가 밀리면 노트북이 대신 맡는다.
+    # 보낸 표시(sent)를 결과 파일에 같이 올려서 상대가 같은 알림을 다시 보내지 않게 한다.
+    lead = SCOPE == "cloud" or active != SCOPE_COURTS[SCOPE]
+    other_sent = dict(other.get("sent", {}))
+    if SCOPE == "pc":  # 클라우드 상태 파일은 저장소에 있으니 그쪽 기록도 본다
+        cs = load_json(HERE / "state-cloud.json", {})
+        other_sent["reminded"] = sorted(set(other_sent.get("reminded", [])) | set(cs.get("reminded", [])))
+        other_sent["summary_sent"] = max(other_sent.get("summary_sent", ""), cs.get("summary_sent", ""))
+    if lead:
+        # 예약 오픈 미리 알림 (즐겨찾기 코트)
         if settings["open_reminder"]["on"] and not quiet:
-            reminded = set(state.get("reminded", []))
+            reminded = set(state.get("reminded", [])) | set(other_sent.get("reminded", []))
             for key, text, url in features.open_reminders(
                     now, settings.get("favorites", []), settings["open_reminder"]["minutes"], reminded,
                     {cid: n for cid, (n, _) in COURT_INFO.items()} | {cid: c["name"] for cid, c in courts.items() if cid not in COURT_INFO},
@@ -323,17 +370,19 @@ def main(dry_run=False):
             state["reminded"] = sorted(k for k in reminded if k.split("|")[1] >= today)
 
         # 서울시 공공서비스예약 상태 (인증키가 있을 때만)
-        api_key = os.environ.get("SEOUL_API_KEY", "")
+        api_key = secret_store.get("SEOUL_API_KEY")
         if settings["public_status"] and api_key:
             try:
                 public = features.fetch_public_status(api_key, courts)
                 extra["public"] = public
                 prev = state.get("public", {})
+                # 상대가 이미 '접수중'으로 본 서비스는 상대가 알렸거나 처음부터 접수중이었던 것
+                other_public = {sv["id"]: sv["status"] for svcs in other.get("public", {}).values() for sv in svcs}
                 watch = set(settings.get("favorites", [])) | {cid for cid in courts if court_alert_on(settings, cid)}
                 for cid, svcs in public.items():
                     for sv in svcs:
                         was = prev.get(sv["id"])
-                        if sv["status"] == "접수중" and was and was != "접수중" and cid in watch and not quiet:
+                        if sv["status"] == "접수중" and was and was != "접수중" and other_public.get(sv["id"]) != "접수중"                                 and cid in watch and not quiet:
                             outbox.append((f"🟢 {courts[cid]['name']} 공공예약 접수중으로 바뀜\n{sv['name']}"[:kakao.TEXT_LIMIT - 30]
                                            + f"\n👉 {sv['url']}", sv["url"]))
                 state["public"] = {sv["id"]: sv["status"] for svcs in public.values() for sv in svcs}
@@ -348,12 +397,16 @@ def main(dry_run=False):
     state["stats"] = {d: v for d, v in stats.items() if d >= (date.today() - timedelta(days=3)).isoformat()}
     extra["stats"] = state["stats"]
 
-    if SCOPE == "cloud" and settings["daily_summary"]["on"] and state.get("summary_sent") != today \
+    if lead and settings["daily_summary"]["on"] and today not in (state.get("summary_sent"), other_sent.get("summary_sent")) \
             and now.strftime("%H:%M") >= settings["daily_summary"]["time"]:
-        pc = load_json(publish.out_path("pc"), {})
         yesterday = (date.today() - timedelta(days=1)).isoformat()
-        outbox.append((features.summary_text(yesterday, state["stats"], pc.get("stats", {}), pc.get("checked_at")), PAGE_URL))
+        if SCOPE == "cloud":
+            cloud_stats, pc_stats, pc_checked = state["stats"], other.get("stats", {}), other.get("checked_at")
+        else:
+            cloud_stats, pc_stats, pc_checked = other.get("stats", {}), state["stats"], now.isoformat(timespec="minutes")
+        outbox.append((features.summary_text(yesterday, cloud_stats, pc_stats, pc_checked), PAGE_URL))
         state["summary_sent"] = today
+    extra["sent"] = {"reminded": state.get("reminded", []), "summary_sent": state.get("summary_sent", "")}
 
     days_left = None
     try:
@@ -369,7 +422,7 @@ def main(dry_run=False):
     if not dry_run:
         meta = {cid: {"name": name, "url": url, **({"error": True} if cid in errors else {})}
                 for cid, (name, url) in COURT_INFO.items()
-                if cid in SCOPE_COURTS[SCOPE] and cfg["courts"].get(cid, True)}
+                if cid in active and cfg["courts"].get(cid, True)}
         try:
             publish.publish(found, list(errors), meta, scope=SCOPE, use_git=SCOPE != "cloud", extra=extra)
         except Exception:

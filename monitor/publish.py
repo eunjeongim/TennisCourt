@@ -52,7 +52,7 @@ def publish(found, failed_ids=(), meta=None, now=None, scope="pc", use_git=True,
         if cid in old.get("courts", {}):
             data["courts"][cid] = old["courts"][cid]
 
-    changed = any(data.get(k) != old.get(k) for k in ("courts", "meta", "public"))
+    changed = any(data.get(k) != old.get(k) for k in ("courts", "meta", "public", "sent"))
     last = datetime.fromisoformat(old["checked_at"]) if old.get("checked_at") else None
     if not changed and last and now - last < timedelta(minutes=HEARTBEAT_MIN):
         return False
