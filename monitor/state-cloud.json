@@ -1,15 +1,6 @@
 {
  "seen": {
-  "mokdong": [
-   "mokdong|2026-12-07|17:00|코트-08",
-   "mokdong|2026-12-08|17:00|코트-08",
-   "mokdong|2026-12-09|17:00|코트-02",
-   "mokdong|2026-12-09|17:00|코트-15",
-   "mokdong|2026-12-09|17:00|코트-16(월,화,목,금 레슨)",
-   "mokdong|2026-12-10|17:00|코트-02",
-   "mokdong|2026-12-10|17:00|코트-08",
-   "mokdong|2026-12-10|17:00|코트-14"
-  ],
+  "mokdong": [],
   "jangmi-eunpyeong": [],
   "seonjeong-eunpyeong": [],
   "eunpyeong-gumin": [],
@@ -19,21 +10,13 @@
   "gocheok-park-tennis": [],
   "bongeun-tennis": [],
   "jd-tennis-club-yeomchang": [],
-  "songijeong": [
-   "songijeong|2026-12-12|09:00|2면"
-  ],
+  "songijeong": [],
   "yongsan-park-garden": []
  },
- "last_error": "목동 조회 실패 facilities/place_time_state_list HTTP 500",
+ "last_error": "",
  "summary_sent": "2026-12-06",
  "reminded": [],
  "stats": {
-  "2026-12-03": {
-   "alerts": 0,
-   "errors": [
-    "손기정"
-   ]
-  },
   "2026-12-04": {
    "alerts": 13,
    "errors": [
@@ -50,6 +33,10 @@
     "목동",
     "손기정"
    ]
+  },
+  "2026-12-07": {
+   "alerts": 0,
+   "errors": []
   }
  }
 }
