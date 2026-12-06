@@ -19,10 +19,12 @@
   "gocheok-park-tennis": [],
   "bongeun-tennis": [],
   "jd-tennis-club-yeomchang": [],
-  "songijeong": [],
+  "songijeong": [
+   "songijeong|2026-12-12|09:00|2면"
+  ],
   "yongsan-park-garden": []
  },
- "last_error": "",
+ "last_error": "목동 조회 실패 facilities/place_time_state_list HTTP 500",
  "summary_sent": "2026-12-06",
  "reminded": [],
  "stats": {
@@ -43,8 +45,9 @@
    "errors": []
   },
   "2026-12-06": {
-   "alerts": 8,
+   "alerts": 9,
    "errors": [
+    "목동",
     "손기정"
    ]
   }
