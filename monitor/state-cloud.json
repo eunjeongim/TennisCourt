@@ -1,6 +1,12 @@
 {
  "seen": {
-  "mokdong": [],
+  "mokdong": [
+   "mokdong|2026-12-12|19:00|코트-07",
+   "mokdong|2026-12-15|17:00|코트-09",
+   "mokdong|2026-12-16|17:00|코트-03",
+   "mokdong|2026-12-16|17:00|코트-17(월,화,목,금 레슨)",
+   "mokdong|2026-12-17|17:00|코트-02"
+  ],
   "jangmi-eunpyeong": [],
   "seonjeong-eunpyeong": [],
   "eunpyeong-gumin": [],
@@ -14,7 +20,7 @@
   "yongsan-park-garden": []
  },
  "last_error": "",
- "summary_sent": "2026-12-10",
+ "summary_sent": "2026-12-11",
  "reminded": [],
  "stats": {
   "2026-12-08": {
@@ -32,7 +38,7 @@
    "errors": []
   },
   "2026-12-11": {
-   "alerts": 0,
+   "alerts": 5,
    "errors": []
   }
  }
