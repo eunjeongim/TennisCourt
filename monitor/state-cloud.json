@@ -1,14 +1,6 @@
 {
  "seen": {
-  "mokdong": [
-   "mokdong|2026-12-12|19:00|코트-07",
-   "mokdong|2026-12-13|17:00|코트-07",
-   "mokdong|2026-12-15|17:00|코트-09",
-   "mokdong|2026-12-16|17:00|코트-03",
-   "mokdong|2026-12-16|17:00|코트-17(월,화,목,금 레슨)",
-   "mokdong|2026-12-19|13:00|코트-09",
-   "mokdong|2026-12-19|19:00|코트-13"
-  ],
+  "mokdong": [],
   "jangmi-eunpyeong": [],
   "seonjeong-eunpyeong": [],
   "eunpyeong-gumin": [],
@@ -25,10 +17,6 @@
  "summary_sent": "2026-12-12",
  "reminded": [],
  "stats": {
-  "2026-12-09": {
-   "alerts": 0,
-   "errors": []
-  },
   "2026-12-10": {
    "alerts": 2,
    "errors": []
@@ -42,6 +30,10 @@
    "errors": [
     "손기정"
    ]
+  },
+  "2026-12-13": {
+   "alerts": 0,
+   "errors": []
   }
  }
 }
