@@ -1,10 +1,17 @@
 {
  "seen": {
-  "mokdong": [],
+  "mokdong": [
+   "mokdong|2026-12-16|17:00|코트-17(월,화,목,금 레슨)",
+   "mokdong|2026-12-21|17:00|코트-01",
+   "mokdong|2026-12-21|17:00|코트-03",
+   "mokdong|2026-12-21|17:00|코트-15"
+  ],
   "jangmi-eunpyeong": [],
   "seonjeong-eunpyeong": [],
   "eunpyeong-gumin": [],
-  "eungbong-sports-park-tennis": [],
+  "eungbong-sports-park-tennis": [
+   "eungbong-sports-park-tennis|2026-12-28|17:00|4면"
+  ],
   "majang-tennis": [],
   "gwanak-gumin": [],
   "gocheok-park-tennis": [],
@@ -13,14 +20,10 @@
   "songijeong": [],
   "yongsan-park-garden": []
  },
- "last_error": "Page.goto: net::ERR_EMPTY_RESPONSE at https://www.ycs.or.kr/fmcs/133\nCall log:\n  - navigating to \"https://www.ycs.or.kr/",
- "summary_sent": "2026-12-13",
+ "last_error": "",
+ "summary_sent": "2026-12-14",
  "reminded": [],
  "stats": {
-  "2026-12-10": {
-   "alerts": 2,
-   "errors": []
-  },
   "2026-12-11": {
    "alerts": 5,
    "errors": []
@@ -35,6 +38,12 @@
    "alerts": 0,
    "errors": [
     "목동",
+    "손기정"
+   ]
+  },
+  "2026-12-14": {
+   "alerts": 5,
+   "errors": [
     "손기정"
    ]
   }
