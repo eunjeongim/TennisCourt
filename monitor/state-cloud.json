@@ -1,8 +1,10 @@
 {
  "seen": {
   "mokdong": [
-   "mokdong|2026-12-19|15:00|코트-02",
-   "mokdong|2026-12-19|15:00|코트-14",
+   "mokdong|2026-12-19|13:00|코트-18(월,화,목,금 레슨)",
+   "mokdong|2026-12-19|19:00|코트-07",
+   "mokdong|2026-12-19|19:00|코트-08",
+   "mokdong|2026-12-20|09:00|코트-03",
    "mokdong|2026-12-21|17:00|코트-15",
    "mokdong|2026-12-22|17:00|코트-03",
    "mokdong|2026-12-22|17:00|코트-08",
@@ -26,13 +28,7 @@
   "jangmi-eunpyeong": [],
   "seonjeong-eunpyeong": [],
   "eunpyeong-gumin": [],
-  "eungbong-sports-park-tennis": [
-   "eungbong-sports-park-tennis|2026-12-28|17:00|4면",
-   "eungbong-sports-park-tennis|2026-12-29|17:00|3면",
-   "eungbong-sports-park-tennis|2026-12-30|17:00|2면",
-   "eungbong-sports-park-tennis|2026-12-30|17:00|6면",
-   "eungbong-sports-park-tennis|2026-12-31|17:00|5면"
-  ],
+  "eungbong-sports-park-tennis": [],
   "majang-tennis": [],
   "gwanak-gumin": [],
   "gocheok-park-tennis": [],
@@ -63,7 +59,7 @@
    ]
   },
   "2026-12-18": {
-   "alerts": 31,
+   "alerts": 35,
    "errors": [
     "손기정"
    ]
