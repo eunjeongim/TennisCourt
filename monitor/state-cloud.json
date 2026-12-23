@@ -64,16 +64,7 @@
   "jangmi-eunpyeong": [],
   "seonjeong-eunpyeong": [],
   "eunpyeong-gumin": [],
-  "eungbong-sports-park-tennis": [
-   "eungbong-sports-park-tennis|2026-12-27|06:00|6면",
-   "eungbong-sports-park-tennis|2026-12-28|17:00|4면",
-   "eungbong-sports-park-tennis|2026-12-29|17:00|3면",
-   "eungbong-sports-park-tennis|2026-12-29|17:00|4면",
-   "eungbong-sports-park-tennis|2026-12-29|17:00|5면",
-   "eungbong-sports-park-tennis|2026-12-30|17:00|2면",
-   "eungbong-sports-park-tennis|2026-12-30|17:00|6면",
-   "eungbong-sports-park-tennis|2026-12-31|17:00|5면"
-  ],
+  "eungbong-sports-park-tennis": [],
   "majang-tennis": [],
   "gwanak-gumin": [],
   "gocheok-park-tennis": [],
@@ -83,16 +74,15 @@
    "songijeong|2026-12-26|13:00|2면",
    "songijeong|2026-12-26|18:00|2면",
    "songijeong|2026-12-27|13:00|2면",
+   "songijeong|2026-12-29|18:00|2면",
    "songijeong|2026-12-30|18:00|2면",
-   "songijeong|2027-01-02|16:00|2면",
    "songijeong|2027-01-03|07:00|2면",
-   "songijeong|2027-01-03|16:00|2면",
    "songijeong|2027-01-04|17:00|2면",
    "songijeong|2027-01-05|17:00|2면"
   ],
   "yongsan-park-garden": []
  },
- "last_error": "",
+ "last_error": "목동 조회 실패 facilities/place_time_state_list HTTP 500",
  "summary_sent": "2026-12-23",
  "reminded": [],
  "stats": {
@@ -114,8 +104,9 @@
    ]
   },
   "2026-12-23": {
-   "alerts": 67,
+   "alerts": 68,
    "errors": [
+    "목동",
     "손기정"
    ]
   }
